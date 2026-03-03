@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digi43 Creator Suite - High-Tech Interface</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'spin-slow': 'spin 3s linear infinite',
+            'grid-move': 'gridMove 20s linear infinite',
+          },
+          keyframes: {
+            gridMove: {
+              '0%': { transform: 'translateY(0)' },
+              '100%': { transform: 'translateY(50px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-black text-zinc-50 font-sans selection:bg-cyan-500/30 overflow-x-hidden">
+
+  <!-- KHUNG IFRAME HIỂN THỊ CÔNG CỤ (HIỆU ỨNG TRƯỢT LÊN) -->
+  <div id="iframeOverlay" class="fixed inset-0 z-[200] bg-black flex flex-col transform translate-y-full transition-transform duration-500 ease-in-out">
+    <!-- Thanh điều hướng của iFrame -->
+    <div class="h-12 bg-zinc-950 border-b border-white/10 flex items-center justify-between px-4 shrink-0">
+      <div class="flex items-center gap-3 text-cyan-500 font-mono text-sm">
+        <span class="animate-pulse text-green-400">●</span> 
+        <span id="activeModuleName">MODULE ACTIVE</span>
+      </div>
+      <button id="closeIframeBtn" class="text-zinc-400 hover:text-red-400 font-mono text-sm flex items-center gap-2 transition-colors px-3 py-1 rounded hover:bg-white/5">
+        [ ĐÓNG MODULE ]
+      </button>
+    </div>
+    <!-- Nội dung iFrame -->
+    <iframe id="toolIframe" src="" class="w-full flex-1 border-none bg-black" allow="clipboard-write"></iframe>
+  </div>
+
+  <!-- BACKGROUND LƯỚI -->
+  <div class="fixed inset-0 z-[-2] h-full w-full bg-black">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] animate-grid-move"></div>
+  </div>
+  <div class="fixed top-[-20%] left-1/2 -translate-x-1/2 z-[-1] h-[500px] w-[800px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.15)_0%,rgba(0,0,0,0)_70%)] blur-3xl"></div>
+
+  <!-- HEADER -->
+  <header class="border-b border-white/5 bg-black/40 backdrop-blur-xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer group">
+        <img src="https://res.cloudinary.com/dz2hugofx/image/upload/v1772079170/Digi_43_-_Logo_Official-05_qvwxf5.png" alt="D43 Logo" class="h-8 md:h-10 w-auto object-contain group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.8)] transition-all">
+        <span class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 hidden sm:block">Creator Suite</span>
+      </div>
+      <button class="p-2 hover:bg-white/10 rounded-full transition-colors text-zinc-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 pt-20 pb-24">
+    <div class="text-center max-w-2xl mx-auto mb-20 relative">
+      <h1 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-white drop-shadow-lg">
+        Digi43 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">Creator Suite</span>
+      </h1>
+      <p class="text-zinc-400 text-lg mb-8 font-light">
+        Where Ideas Become Reality
+      </p>
+
+      <div class="relative group max-w-xl mx-auto">
+        <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+          <span class="text-cyan-500 font-mono text-xl font-bold">>_</span>
+        </div>
+        <input type="text" id="searchInput" placeholder="Nhập lệnh tìm kiếm công cụ..." 
+          class="w-full bg-zinc-950/50 backdrop-blur-md border border-white/10 text-cyan-50 font-mono rounded-xl pl-14 pr-4 py-4 focus:outline-none focus:ring-1 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all shadow-[0_0_30px_rgba(56,189,248,0.05)] placeholder-zinc-600 text-lg">
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 mt-8">
+        <button data-filter="all" class="filter-btn active px-5 py-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-sm font-medium hover:bg-cyan-500/20 hover:shadow-[0_0_15px_rgba(56,189,248,0.2)] transition-all uppercase tracking-wider">Tất cả</button>
+        <button data-filter="design" class="filter-btn px-5 py-2 rounded-lg bg-white/5 backdrop-blur-sm text-zinc-400 border border-white/10 text-sm font-medium hover:bg-white/10 hover:text-white transition-all uppercase tracking-wider">🎨 Thiết kế</button>
+        <button data-filter="security" class="filter-btn px-5 py-2 rounded-lg bg-white/5 backdrop-blur-sm text-zinc-400 border border-white/10 text-sm font-medium hover:bg-white/10 hover:text-white transition-all uppercase tracking-wider">🔒 Bảo mật</button>
+        <button data-filter="math" class="filter-btn px-5 py-2 rounded-lg bg-white/5 backdrop-blur-sm text-zinc-400 border border-white/10 text-sm font-medium hover:bg-white/10 hover:text-white transition-all uppercase tracking-wider">🧮 Toán học</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="toolsGrid">
+      
+      <a href="https://link-cua-ban.com/remove-bg" data-category="design" class="tool-card group relative p-[1.5px] rounded-2xl overflow-hidden block cursor-pointer">
+        <span class="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_90deg_at_50%_50%,#000_0%,#06b6d4_50%,#8b5cf6_100%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+        <div class="relative h-full w-full bg-zinc-950 rounded-2xl p-4 flex flex-col border border-white/10 group-hover:border-transparent transition-colors z-10">
+          <div class="aspect-video w-full overflow-hidden rounded-xl mb-5 border border-white/5 bg-black relative">
+            <div class="absolute inset-0 bg-cyan-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none"></div>
+            <img src="https://d2qp0siotla746.cloudfront.net/img/features/remove-bg/headshots.jpg" alt="Remove Background Thumbnail" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="tool-title text-xl font-bold mb-2 text-zinc-100 group-hover:text-cyan-400 transition-colors px-2">Remove Background</h3>
+          <p class="tool-desc text-zinc-400 text-sm line-clamp-2 px-2 pb-2">Tách nền ảnh tự động bằng AI siêu tốc, giữ lại chi tiết tóc và viền mượt mà.</p>
+        </div>
+      </a>
+
+      <a href="https://link-cua-ban.com/2fa" data-category="security" class="tool-card group relative p-[1.5px] rounded-2xl overflow-hidden block cursor-pointer">
+        <span class="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_90deg_at_50%_50%,#000_0%,#3b82f6_50%,#ec4899_100%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+        <div class="relative h-full w-full bg-zinc-950 rounded-2xl p-4 flex flex-col border border-white/10 group-hover:border-transparent transition-colors z-10">
+          <div class="aspect-video w-full overflow-hidden rounded-xl mb-5 border border-white/5 bg-black relative">
+            <div class="absolute inset-0 bg-blue-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none"></div>
+            <img src="https://img.freepik.com/premium-vector/secure-password-verification-with-twofactor-authentication-sms-notification-with-security-code-smartphone-2fa-checking-entrance-site-vector-3d-illustration_294779-354.jpg" alt="2FA Authenticator Thumbnail" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="tool-title text-xl font-bold mb-2 text-zinc-100 group-hover:text-blue-400 transition-colors px-2">2FA Authenticator</h3>
+          <p class="tool-desc text-zinc-400 text-sm line-clamp-2 px-2 pb-2">Trình tạo mã xác thực 2 bước (TOTP) an toàn, hoạt động hoàn toàn offline trên trình duyệt.</p>
+        </div>
+      </a>
+
+      <a href="https://link-cua-ban.com/graph" data-category="math" class="tool-card group relative p-[1.5px] rounded-2xl overflow-hidden block cursor-pointer">
+        <span class="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_90deg_at_50%_50%,#000_0%,#10b981_50%,#eab308_100%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+        <div class="relative h-full w-full bg-zinc-950 rounded-2xl p-4 flex flex-col border border-white/10 group-hover:border-transparent transition-colors z-10">
+          <div class="aspect-video w-full overflow-hidden rounded-xl mb-5 border border-white/5 bg-black relative">
+            <div class="absolute inset-0 bg-emerald-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none"></div>
+            <img src="https://tigraphingcalculator.com/wp-content/uploads/2025/09/online-graphing-calculator.webp" alt="Math Graphing Thumbnail" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="tool-title text-xl font-bold mb-2 text-zinc-100 group-hover:text-emerald-400 transition-colors px-2">Math Graphing</h3>
+          <p class="tool-desc text-zinc-400 text-sm line-clamp-2 px-2 pb-2">Vẽ đồ thị hàm số trực quan, hỗ trợ phân tích và hiển thị tọa độ điểm chi tiết.</p>
+        </div>
+      </a>
+
+      <!-- LINK APP VERCEL CỦA BẠN ĐÃ ĐƯỢC CẬP NHẬT Ở ĐÂY -->
+      <a href="https://digi43-photo-editor.vercel.app" data-category="design" class="tool-card group relative p-[1.5px] rounded-2xl overflow-hidden block cursor-pointer">
+        <span class="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_90deg_at_50%_50%,#000_0%,#ec4899_50%,#f472b6_100%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+        
+        <div class="relative h-full w-full bg-zinc-950 rounded-2xl p-4 flex flex-col border border-white/10 group-hover:border-transparent transition-colors z-10">
+          <div class="aspect-video w-full overflow-hidden rounded-xl mb-5 border border-white/5 bg-black relative">
+            <div class="absolute inset-0 bg-pink-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none"></div>
+            <img src="https://dl-file.cyberlink.com/web/content/l_top_1200_X800_photo_19ff16f88b_1_f701b70003.webp" alt="Online Photo Editor Thumbnail" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="tool-title text-xl font-bold mb-2 text-zinc-100 group-hover:text-pink-400 transition-colors px-2">Online Photo Editor</h3>
+          <p class="tool-desc text-zinc-400 text-sm line-clamp-2 px-2 pb-2">Chỉnh sửa ảnh trực tuyến với đầy đủ công cụ cơ bản: cắt, ghép, xoay, bộ lọc màu, và văn bản.</p>
+        </div>
+      </a>
+
+    </div>
+    
+    <div id="noResultMessage" class="hidden text-center text-zinc-500 mt-10 font-mono">
+      >_ Error 404: Không tìm thấy công cụ tương ứng.
+    </div>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const toolCards = document.querySelectorAll('.tool-card');
+    const noResultMessage = document.getElementById('noResultMessage');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    // --- 1. LOGIC LỌC CATEGORY VÀ TÌM KIẾM ---
+    function filterTools() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const activeBtn = document.querySelector('.filter-btn.bg-cyan-500\\/10') || document.querySelector('.filter-btn.active');
+      const currentCategory = activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
+      let hasVisibleCards = false;
+
+      toolCards.forEach(function(card) {
+        const title = card.querySelector('.tool-title').textContent.toLowerCase();
+        const desc = card.querySelector('.tool-desc').textContent.toLowerCase();
+        const cardCategory = card.getAttribute('data-category');
+
+        const matchesSearch = title.includes(searchTerm) || desc.includes(searchTerm);
+        const matchesCategory = currentCategory === 'all' || currentCategory === cardCategory;
+
+        if (matchesSearch && matchesCategory) {
+          card.style.display = 'block';
+          hasVisibleCards = true;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (hasVisibleCards) {
+        noResultMessage.classList.add('hidden');
+      } else {
+        noResultMessage.classList.remove('hidden');
+      }
+    }
+
+    searchInput.addEventListener('input', filterTools);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-cyan-500/10', 'text-cyan-400', 'border-cyan-500/30', 'active');
+          b.classList.add('bg-white/5', 'text-zinc-400', 'border-white/10');
+        });
+        this.classList.remove('bg-white/5', 'text-zinc-400', 'border-white/10');
+        this.classList.add('bg-cyan-500/10', 'text-cyan-400', 'border-cyan-500/30', 'active');
+        filterTools();
+      });
+    });
+
+    // --- 2. LOGIC TRƯỢT MỞ IFRAME ---
+    const iframeOverlay = document.getElementById('iframeOverlay');
+    const toolIframe = document.getElementById('toolIframe');
+    const activeModuleName = document.getElementById('activeModuleName');
+    const closeIframeBtn = document.getElementById('closeIframeBtn');
+
+    toolCards.forEach(card => {
+      card.addEventListener('click', function(e) {
+        e.preventDefault(); // Chặn hành vi chuyển trang mặc định
+        
+        const targetUrl = this.getAttribute('href');
+        const toolName = this.querySelector('.tool-title').textContent.toUpperCase();
+
+        if(targetUrl && targetUrl !== '#') {
+          // Gắn link vào iframe và đổi tên module
+          toolIframe.src = targetUrl;
+          activeModuleName.textContent = toolName;
+
+          // Hiệu ứng trượt lên (Slide up)
+          iframeOverlay.classList.remove('translate-y-full');
+          iframeOverlay.classList.add('translate-y-0');
+        } else {
+          alert('URL chưa được thiết lập!');
+        }
+      });
+    });
+
+    // --- 3. LOGIC ĐÓNG IFRAME (TRƯỢT XUỐNG) ---
+    closeIframeBtn.addEventListener('click', () => {
+      // Hiệu ứng trượt xuống (Slide down)
+      iframeOverlay.classList.remove('translate-y-0');
+      iframeOverlay.classList.add('translate-y-full');
+      
+      // Xóa link iframe sau khi hoàn thành hiệu ứng trượt (500ms) để dừng chạy ngầm
+      setTimeout(() => {
+        toolIframe.src = ""; 
+      }, 500); 
+    });
+
+  </script>
+
+</body>
+</html>

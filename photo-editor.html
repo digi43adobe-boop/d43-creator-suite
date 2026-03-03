@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digi43 Photo Editor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Xóa khoảng trắng mặc định của trình duyệt */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden; /* Ẩn thanh cuộn của trang chính */
+      background-color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nút quay lại trang chủ -->
+  <div class="absolute top-4 left-4 z-50">
+    <a 
+      href="index.html" 
+      class="px-4 py-2 bg-black/50 backdrop-blur-md border border-white/10 text-cyan-400 rounded-lg hover:bg-white/10 transition-colors font-mono text-sm flex items-center gap-2 no-underline"
+    >
+      <span>&lt;</span> Trở về
+    </a>
+  </div>
+
+  <!-- Nhúng ứng dụng chỉnh sửa ảnh qua iFrame -->
+  <iframe 
+    src="https://digi43-photo-editor.vercel.app/" 
+    class="w-full h-full border-none"
+    title="Digi43 Photo Editor"
+    allow="clipboard-write"
+  ></iframe>
+
+</body>
+</html>
